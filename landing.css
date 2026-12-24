@@ -1,0 +1,60 @@
+/* signed-out home page themes and motion */
+body.out{--bg:#edebff;--fg:#17123a;--soft:#635d85;background:var(--bg);color:var(--fg);transition:background .4s}
+body.out[data-vibe=night]{--bg:#110b2e;--fg:#fff;--soft:#c4bcf5;--pri:#ff3d9a;--sec:#7c4dff}
+body.out[data-vibe=mint]{--bg:#dcfff1;--fg:#06352a;--soft:#2f6b5a;--pri:#0a8f68;--sec:#0b6fd1}
+body.out[data-vibe=night] header{background:rgba(17,11,46,.75)}
+body.out header .mut,body.out .hero p,body.out .calc>div:first-child p,body.out .join p{color:var(--soft)}
+body.out .card{color:#17123a}
+body.out .card .mut{color:#635d85}
+body.out section{margin-bottom:72px}
+body.out h2{font-size:clamp(28px,4.4vw,48px);margin-bottom:16px}
+.vibes{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-weight:800;font-size:13px}
+.vibes button{background:#fff;color:#17123a;box-shadow:none;padding:6px 12px;font-size:13px}
+.vibes button[aria-pressed=true]{background:#17123a;color:#fff;outline:2px solid var(--pri)}
+.huge{font-size:19px;padding:16px 30px;border-radius:99px}
+.hero #word{display:inline-block;color:#fff;background:var(--pri);padding:0 .22em .06em;border-radius:.2em;rotate:-2deg}
+.flip{animation:flip .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flip{from{opacity:0;transform:translateY(.5em) rotateX(-90deg)}}
+.scene{position:relative;min-width:0}
+.sticker{position:absolute;font-style:normal;font-size:44px;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 8px 0 rgba(23,18,58,.2);animation:bob 3.2s ease-in-out infinite alternate}
+.sticker.a{left:2%;top:10%}.sticker.b{right:2%;top:22%;animation-delay:-1s}.sticker.c{left:10%;bottom:8%;animation-delay:-2s}
+@keyframes bob{to{transform:translateY(-18px) rotate(9deg)}}
+.crave{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.chips button{background:#fff;color:#17123a;border-radius:99px;font-size:18px;padding:14px 22px;box-shadow:0 6px 0 rgba(23,18,58,.18)}
+.chips i{font-style:normal;margin-right:8px;display:inline-block}
+.chips button:hover i{animation:boing .6s}
+.chips button.on{background:var(--pri);color:#fff}
+#craveline{font:800 24px var(--head);margin-top:22px;min-height:40px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.calc label{color:inherit;font-weight:800;font-size:14px}
+.calc label input{display:block;margin-top:4px}
+.calc input[type=range]{padding:0;border:0;accent-color:var(--pri);box-shadow:none}
+.calc .chk input{display:inline;width:auto}
+.result{background:#17123a;color:#fff;border-radius:32px;padding:30px;box-shadow:12px 12px 0 var(--pri);rotate:1deg}
+#total{display:block;font:800 clamp(56px,9vw,96px)/1 var(--head);color:var(--sun)}
+.bars{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center;margin:18px 0}
+.bars i{height:18px;border-radius:99px;background:#8d86b8;transition:width .35s}
+.bars #bUs{background:var(--pri)}
+#verdict{font:800 24px var(--head);margin-bottom:18px}
+.flow{text-align:center}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#fff;padding:6px;border-radius:99px}
+.seg button{background:transparent;color:#17123a;box-shadow:none;border-radius:99px}
+.seg button[aria-selected=true]{background:#17123a;color:#fff}
+.road{position:relative;height:56px;margin:14px 0;border-bottom:5px dashed var(--sec)}
+#rider{position:absolute;bottom:0;font-size:40px;font-style:normal;animation:ride 7s linear infinite}
+@keyframes ride{from{left:100%}to{left:-8%}}
+body.out .flow .steps{margin-bottom:24px;text-align:left}
+.flow .steps article{animation:pop .5s var(--d) cubic-bezier(.2,1.4,.4,1) backwards}
+.row.center{justify-content:center}
+.join ul{list-style:none;padding:0;font-weight:800;font-size:18px}
+.join li::before{content:"✓ ";color:var(--pri)}
+.rv{transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}
+.rv.wait:not(.in){opacity:0;transform:translateY(60px)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:1300;border-radius:99px;padding:15px 24px}
+@media(max-width:780px){.calc{grid-template-columns:1fr}.sticker{font-size:28px}.seg{border-radius:22px}.vibes span{display:none}}
+body.out #authbox h2{font-size:26px}
+.scene{min-height:300px}
+.scene #stage.no3d{height:300px}
+@media(max-width:780px){.scene{min-height:390px}.scene #stage.no3d{height:200px}.scene:has(.no3d){min-height:200px}
+  .sticker.a{left:4%;top:8%}.sticker.b{right:6%;top:30%}.sticker.c{left:30%;bottom:4%}}

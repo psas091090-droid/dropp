@@ -56,25 +56,11 @@ function every(ms, g, fn) { const run = () => g === gen && !document.hidden && f
 /* ---------- auth ---------- */
 function landing() {
   if ($('#authbox')) return;
-  const B = esc(C.BRAND);
   document.body.classList.add('out'); document.body.classList.remove('app');
-  $('#view').innerHTML = `<section class="hero">
-    <div class="copy"><h1>Someone nearby<br>will bring it.</h1>
-      <p>Hotel food at dine-in prices, and quick errands done by runners near you.</p>
-      <div class="row"><button data-join="customer">Order now</button><button class="alt" data-join="runner">Become a runner</button></div></div>
-    <div id="stage" role="img" aria-label="${B} runner delivering from a shop to a home"></div></section>
-  <div class="ticker" aria-hidden="true"><div>${'<span>Biryani</span><span>Charger</span><span>Tiffin</span><span>Prescriptions</span><span>Cake</span><span>Documents</span><span>Coffee</span>'.repeat(4)}</div></div>
-  <section class="steps">
-    <article class="tilt s1"><b>1</b><h3>Say what you need</h3><p>Pick from a hotel menu or describe your task.</p></article>
-    <article class="tilt s2"><b>2</b><h3>A nearby runner picks it up</h3><p>On-route or registered, you choose.</p></article>
-    <article class="tilt s3"><b>3</b><h3>Collect with your OTP</h3><p>Pay directly by UPI and get your items.</p></article></section>
-  <section class="join"><div><h2>Run a hotel?</h2><p>Add your dine-in menu and get orders directly.</p><button class="alt" data-join="hotel">Register your hotel</button></div><div id="authbox"></div></section>`;
-  document.querySelectorAll('[data-join]').forEach(b => b.onclick = () => {
-    authView('signup', b.dataset.join); $('#authbox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+  Landing.mount(esc(C.BRAND), (role, mode = 'signup') => authView(mode, role));
   FX.intro(); FX.hero($('#stage'));
 }
-function authView(mode = 'login', role) {
+function authView(mode = 'signup', role) {
   cleanup(); gen++; $('#nav').innerHTML = ''; $('#who').innerHTML = ''; landing();
   if (!db) return $('#authbox').innerHTML = '<div class="card"><h2>Setup pending</h2><p>Add your Supabase URL and publishable key in config.js (see README).</p></div>';
   const s = mode === 'signup';
