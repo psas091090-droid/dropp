@@ -33,7 +33,7 @@ const payLine = (id, name, amt) => id ? `<div class="row"><a href="${esc(upiLink
 
 /* ---------- shell ---------- */
 const TABS = {
-  customer: { new: 'New order', orders: 'My orders', nearby: 'Nearby runners', profile: 'Profile' },
+  customer: { home: 'Home', new: 'New order', orders: 'My orders', nearby: 'Nearby runners', profile: 'Profile' },
   runner: { live: 'Live orders', orders: 'My tasks', dues: 'Dues', profile: 'Profile' },
   hotel: { horders: 'Orders', menu: 'Menu', hotel: 'Hotel details', profile: 'Profile' },
   admin: { report: 'Reports', live: 'Orders', users: 'Users', hotels: 'Hotels', pay: 'Payments', issues: 'Issues', settings: 'Settings' }
@@ -156,6 +156,8 @@ async function liveList(el, g, filter) {
 
 /* ---------- views ---------- */
 const VIEWS = {
+  async home(el, g) { await Dash.customer(el, { db, q, rpc, me, esc, rs, go, locate, every, g }); },
+
   async new(el) {
     const [hotels] = await Promise.all([q(db.from('hotels').select('*').eq('approved', true).eq('is_open', true)), locate()]);
     el.innerHTML = `<form class="card" id="of"><div class="col"><h2>What do you need?</h2>
@@ -189,6 +191,14 @@ const VIEWS = {
       }
       quote();
     };
+    // coming from a dashboard tile: fill the form
+    const pre = window.PREFILL; window.PREFILL = null;
+    if (pre) {
+      const fire = x => x.dispatchEvent(new Event('change', { bubbles: true }));
+      f.type.value = pre.type; fire(f.type);
+      if (pre.hotel) { f.hotel.value = pre.hotel; fire(f.hotel); }
+      if (pre.details != null) f.details.value = pre.details;
+    }
     f.onsubmit = async e => {
       e.preventDefault(); const food = f.type.value === 'food', b = e.submitter;
       if (!drop) return toast('Select the drop location on the map');
