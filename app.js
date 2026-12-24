@@ -34,7 +34,7 @@ const payLine = (id, name, amt) => id ? `<div class="row"><a href="${esc(upiLink
 /* ---------- shell ---------- */
 const TABS = {
   customer: { home: 'Home', new: 'New order', orders: 'My orders', nearby: 'Nearby runners', profile: 'Profile' },
-  runner: { live: 'Live orders', orders: 'My tasks', dues: 'Dues', profile: 'Profile' },
+  runner: { home: 'Home', live: 'Live orders', orders: 'My tasks', dues: 'Dues', profile: 'Profile' },
   hotel: { horders: 'Orders', menu: 'Menu', hotel: 'Hotel details', profile: 'Profile' },
   admin: { report: 'Reports', live: 'Orders', users: 'Users', hotels: 'Hotels', pay: 'Payments', issues: 'Issues', settings: 'Settings' }
 };
@@ -156,7 +156,15 @@ async function liveList(el, g, filter) {
 
 /* ---------- views ---------- */
 const VIEWS = {
-  async home(el, g) { await Dash.customer(el, { db, q, rpc, me, esc, rs, go, locate, every, g }); },
+  async home(el, g) {
+    const ctx = { db, q, rpc, me, esc, rs, go, locate, every, g };
+    if (me.role !== 'runner') return Dash.customer(el, ctx);
+    await RDash.runner(el, { ...ctx, isOnline: () => online, toggle: async () => {
+      if (!online && !pos && !await locate()) return;
+      await rpc('set_location', { p_online: !online, p_lat: pos?.[0] ?? null, p_lng: pos?.[1] ?? null });
+      online = !online; watch();
+    } });
+  },
 
   async new(el) {
     const [hotels] = await Promise.all([q(db.from('hotels').select('*').eq('approved', true).eq('is_open', true)), locate()]);
