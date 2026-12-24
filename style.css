@@ -79,3 +79,36 @@ a{color:var(--sec);font-weight:800}
 @keyframes lift{to{transform:translateY(-102%)}}
 .bit{position:fixed;left:50%;top:45%;width:10px;height:14px;border-radius:3px;z-index:2500;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- signed-in app ---------- */
+.banner{display:flex;justify-content:space-between;align-items:center;overflow:hidden;color:#fff;border-radius:24px;padding:22px 26px;margin-bottom:18px;background:linear-gradient(115deg,var(--ink) 0%,var(--sec) 55%,var(--pri) 100%);box-shadow:0 8px 0 rgba(23,18,58,.18)}
+.banner h1{font-size:clamp(28px,3.4vw,44px);font-weight:800}
+.banner span{font:800 clamp(44px,8vw,110px)/.8 var(--head);opacity:.14;transform:rotate(-6deg)}
+@media(min-width:900px){
+  body.app main{max-width:1440px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;padding:20px 24px 40px}
+  body.app nav{position:sticky;top:78px;flex-direction:column;background:var(--ink);padding:14px;border-radius:24px;min-height:calc(100vh - 100px);margin:0;gap:10px}
+  body.app nav button{background:transparent;color:#cfc9f5;box-shadow:none;text-align:left;font-size:16px;padding:14px 16px}
+  body.app nav button:hover{background:rgba(255,255,255,.1)}
+  body.app nav button.on{background:var(--pri);color:#fff;box-shadow:0 4px 0 #b92c14}
+  .p-orders,.p-horders,.p-live,.p-users,.p-hotels,.p-pay,.p-issues,.p-menu,.p-dues{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start}
+  .page>.card{border-top:6px solid var(--sec)}
+  .page>.card:nth-child(3n+2){border-top-color:var(--pri)}.page>.card:nth-child(3n){border-top-color:var(--sun)}
+  .page>p{grid-column:1/-1}
+  #of{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  #of .map{height:300px}
+  .p-nearby .card{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:20px;align-content:start}
+  .p-nearby h2,.p-nearby .card>p{grid-column:1/-1}
+  .p-nearby .map{height:calc(100vh - 340px);min-height:380px}
+  .p-nearby #nl{max-height:calc(100vh - 340px);overflow:auto}
+  .p-live:has(#lm){grid-template-columns:1.6fr 1fr}
+  .p-live #lm{height:calc(100vh - 420px);min-height:340px}
+  .p-live #ll:empty{display:none}
+  .p-report .stats{grid-template-columns:repeat(4,1fr)}
+  .p-report td,.p-report th{padding:12px}
+  .p-settings #st{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+  .p-settings h2{grid-column:1/-1}
+  .p-profile,.p-hotel{max-width:780px}
+}
+#nl p{padding:10px 12px;border-radius:12px;background:var(--sky);margin-top:10px;font-weight:600}
+.stats .card{color:#fff;background:var(--sec)}.stats .card .mut{color:#fff}.stats .card:nth-child(4n+2){background:var(--pri)}.stats .card:nth-child(4n+3){background:var(--sun);color:var(--ink)}.stats .card:nth-child(4n+3) .mut{color:var(--ink)}.stats .card:nth-child(4n){background:var(--ink)}
+.stats .big{font-size:36px}

@@ -38,12 +38,16 @@ const TABS = {
   hotel: { horders: 'Orders', menu: 'Menu', hotel: 'Hotel details', profile: 'Profile' },
   admin: { report: 'Reports', live: 'Orders', users: 'Users', hotels: 'Hotels', pay: 'Payments', issues: 'Issues', settings: 'Settings' }
 };
+const HELLO = { customer: 'what can we bring you today?', runner: 'here is what is moving around you.', hotel: 'here is your kitchen at a glance.', admin: 'here is how the business is doing.' };
 function cleanup() { clearInterval(timer); maps.forEach(m => m.remove()); maps = []; }
 async function go(t) {
   cleanup(); tab = t; const g = ++gen;
-  document.body.classList.remove('out');
+  document.body.classList.remove('out'); document.body.classList.add('app');
   $('#nav').innerHTML = Object.entries(TABS[me.role]).map(([k, v]) => `<button data-tab="${k}" class="${k === t ? 'on' : ''}">${v}</button>`).join('');
-  const el = document.createElement('div'); el.innerHTML = '<p class="mut">Loading…</p>'; $('#view').replaceChildren(el);
+  const el = document.createElement('div'); el.innerHTML = '<p class="mut">Loading…</p>'; el.className = `page p-${t}`;
+  const banner = document.createElement('section'); banner.className = 'banner';
+  banner.innerHTML = `<div><h1>${TABS[me.role][t]}</h1><p>Hi ${esc(me.name.split(' ')[0])}, ${HELLO[me.role]}</p></div><span aria-hidden="true">${esc(C.BRAND)}</span>`;
+  $('#view').replaceChildren(banner, el);
   const V = me.role === 'admin' ? ADMIN[t] : VIEWS[t];
   try { await V(el, g); } catch (e) { console.error(e); el.innerHTML = '<div class="card">Could not load. Please try again.</div>'; }
 }
@@ -53,7 +57,7 @@ function every(ms, g, fn) { const run = () => g === gen && !document.hidden && f
 function landing() {
   if ($('#authbox')) return;
   const B = esc(C.BRAND);
-  document.body.classList.add('out');
+  document.body.classList.add('out'); document.body.classList.remove('app');
   $('#view').innerHTML = `<section class="hero">
     <div class="copy"><h1>Someone nearby<br>will bring it.</h1>
       <p>Hotel food at dine-in prices, and quick errands done by runners near you.</p>
@@ -168,15 +172,15 @@ async function liveList(el, g, filter) {
 const VIEWS = {
   async new(el) {
     const [hotels] = await Promise.all([q(db.from('hotels').select('*').eq('approved', true).eq('is_open', true)), locate()]);
-    el.innerHTML = `<form class="card" id="of"><h2>What do you need?</h2>
+    el.innerHTML = `<form class="card" id="of"><div class="col"><h2>What do you need?</h2>
     <select name="type"><option value="food">Food (dine-in price)</option><option value="errand">Errand / pick something up</option></select>
     <div id="food"><label>Hotel</label><select name="hotel"><option value="">Select</option>${hotels.map(h => `<option value="${h.id}">${esc(h.name)} — ${esc(h.address)}</option>`).join('')}</select><div id="items"></div></div>
     <div id="errand" hidden><label>Task</label><textarea name="details" rows="3" maxlength="500" placeholder="Example: Pick up a charger from XYZ store"></textarea>
       <label>Estimated item cost (₹, max 2000)</label><input name="estimate" type="number" min="0" max="2000" value="0">
       <label>Pickup place name</label><input name="plabel" maxlength="200"><label>Tap the map to set pickup</label><div class="map" id="pm"></div></div>
-    <label>Drop address</label><input name="address" required maxlength="300"><label>Drop location (tap the map to change)</label><div class="map" id="dm"></div>
+    </div><div class="col"><label>Drop address</label><input name="address" required maxlength="300"><label>Drop location (tap the map to change)</label><div class="map" id="dm"></div>
     <label>How soon?</label><select name="mode"><option value="saver">Saver: any runner</option><option value="now">Urgent: registered runner</option></select>
-    <div id="qt" class="card" style="margin-top:10px">Delivery fee: select locations</div><button>Place order</button></form>`;
+    <div id="qt" class="card" style="margin-top:10px">Delivery fee: select locations</div><button>Place order</button></div></form>`;
     const f = $('#of'); let drop, pick, menu = [], pm;
     const hotel = () => hotels.find(h => h.id === f.hotel.value);
     const total = () => [...f.querySelectorAll('[data-item]')].reduce((s, i) => s + i.value * menu.find(m => m.id === i.dataset.item).price, 0);
